@@ -4,10 +4,16 @@ defineProps(['event'])
 
 <template>
   <div class="event-details">
-    <span class="event-date">📅 {{ event.formattedDate }}</span>
+    <span class="event-date">
+      📅 {{ event.formattedDate }}<template v-if="event.time"> · {{ event.time }}</template>
+    </span>
     <h2 class="event-title">{{ event.title }}</h2>
     <p class="event-loc">📍 {{ event.location }}</p>
     <p class="event-desc">{{ event.description }}</p>
+
+    <a v-if="event.announcement_link" :href="event.announcement_link" class="action-btn">
+      View announcement
+    </a>
 
     <a
       v-if="event.reg_link"

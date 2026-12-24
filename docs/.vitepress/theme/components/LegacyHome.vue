@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import events from '../../../data/past-events.json'
+import { data as upcomingEvents } from '../../../upcoming-events/index.data'
 
 const eventTokenLabels: Record<string, string> = {
   aai: 'AAI', apr: 'Apr', aug: 'Aug', avi: 'AVI', csoi: 'CSOI', dec: 'Dec', delhi: 'Delhi',
@@ -100,7 +101,12 @@ const alumniEpisodes = [
         </p>
       </section>
 
-      <div class="legacy-announcement" role="status">
+      <div v-if="upcomingEvents.length" class="legacy-announcement">
+        <div v-for="event in upcomingEvents" :key="event.id">
+          {{ event.title }} · {{ event.formattedDate }} · {{ event.time }} · {{ event.location }}
+        </div>
+      </div>
+      <div v-else class="legacy-announcement">
         Sincere thanks to all the Motis / Pearls for making the Get-together Enjoyable and
         Memorable. A hearty welcome to new life members becoming an integral part of the
         Monereco-NCR family.
@@ -110,6 +116,12 @@ const alumniEpisodes = [
         <section class="legacy-panel">
           <h2><img src="/legacy/announcement.gif" alt=""> Announcements / Events</h2>
           <div class="legacy-rule"></div>
+          <p v-for="event in upcomingEvents" :key="event.id" class="legacy-event-notice">
+            <strong>{{ event.title }}</strong><br>
+            {{ event.formattedDate }} · {{ event.time }}<br>
+            {{ event.location }}<br>
+            <a v-if="event.announcement_link" :href="event.announcement_link">View announcement</a>
+          </p>
           <p class="legacy-link-row">
             <a href="/executive-body"><strong><em>Executive Body</em></strong></a>
             <a href="/membership-form.docx" download><strong><em>Membership Form</em></strong></a>
@@ -317,6 +329,7 @@ const alumniEpisodes = [
 .legacy-panel h2 small { font-size: 13px; text-decoration: none; }
 .legacy-rule { height: 1px; margin: 3px 0 15px 36px; background: #000; }
 .legacy-link-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; font-size: 18px; }
+.legacy-event-notice { margin: 0 0 12px; font-size: 18px; }
 .legacy-wide-panel { margin: 14px 1% 0; }
 
 .legacy-event-grid {

@@ -4,6 +4,7 @@ import data from '../../../data/executive-body.json'
 const leaders = [
   { role: 'Patron', ...data.leadership.patron },
   { role: 'President', ...data.leadership.president },
+  { role: 'Vice President', ...data.leadership.vicePresident },
   { role: 'General Secretary', ...data.leadership.generalSecretary },
   { role: 'Treasurer', ...data.leadership.treasurer }
 ]
@@ -58,7 +59,7 @@ const leaders = [
           <tr v-for="member in data.executiveCommittee" :key="member.name">
             <td><strong>{{ member.name }}</strong></td>
             <td>{{ member.batch }}</td>
-            <td><a :href="`mailto:${member.email}`">{{ member.email }}</a><span v-if="member.phone"> · {{ member.phone }}</span></td>
+            <td><a v-if="member.email" :href="`mailto:${member.email}`">{{ member.email }}</a><span v-if="member.phone">{{ member.email ? ' · ' : '' }}{{ member.phone }}</span></td>
           </tr>
         </tbody>
       </table>
@@ -69,7 +70,7 @@ const leaders = [
           <tr v-for="member in data.workingCommittee" :key="member.name">
             <td><strong>{{ member.name }}</strong></td>
             <td>{{ member.batch }}</td>
-            <td><a :href="`mailto:${member.email}`">{{ member.email }}</a><span v-if="member.phone"> · {{ member.phone }}</span></td>
+            <td><a v-if="member.email" :href="`mailto:${member.email}`">{{ member.email }}</a><span v-if="member.phone">{{ member.email ? ' · ' : '' }}{{ member.phone }}</span></td>
           </tr>
         </tbody>
       </table>
@@ -130,8 +131,8 @@ const leaders = [
 .legacy-executive-table td:nth-child(2) { width: 12%; text-align: center; }
 .section-title th { color: brown; background: #e7eefe; font-family: Arial, Helvetica, sans-serif; font-size: 23px; text-align: center; }
 .leadership-table { table-layout: fixed; }
-.leadership-table th, .leadership-table td { width: 25%; text-align: center; }
-.leadership-table td { overflow-wrap: anywhere; }
+.legacy-executive-table.leadership-table th,
+.legacy-executive-table.leadership-table td { width: auto; text-align: center; overflow-wrap: anywhere; }
 .mobile-leadership-list { display: none; }
 
 @media (max-width: 900px) {
