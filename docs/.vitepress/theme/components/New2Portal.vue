@@ -180,8 +180,41 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
       </template>
 
       <template v-else-if="page === 'executive'">
-        <section class="page-hero"><span class="eyebrow">Stewards of the chapter</span><h1>Leadership grounded in service.</h1><p>Alumni volunteering their time to keep the Delhi NCR community connected.</p></section>
-        <section class="leadership-section"><div class="leader-grid"><article v-for="leader in leaders" :key="leader.role" class="leader-card"><span>{{ leader.role }}</span><h2>{{ leader.name }}</h2><p>{{ leader.batch }}</p><a :href="`mailto:${leader.email}`">{{ leader.email }}</a></article></div><h2 class="subhead">Executive committee</h2><div class="committee-grid"><article v-for="member in executive.executiveCommittee" :key="member.name"><h3>{{ member.name }}</h3><span>{{ member.batch }}</span><a :href="`mailto:${member.email}`">{{ member.email }}</a></article></div><h2 class="subhead">Working committee</h2><div class="committee-grid"><article v-for="member in executive.workingCommittee" :key="member.name"><h3>{{ member.name }}</h3><span>{{ member.batch }}</span><a :href="`mailto:${member.email}`">{{ member.email }}</a></article></div></section>
+        <section class="page-hero leadership-hero">
+          <h1>Executive Body</h1>
+          <p>Meet the volunteers who serve the MNNIT Alumni Association’s Delhi NCR chapter.</p>
+        </section>
+        <section class="leadership-section">
+          <div class="leader-grid">
+            <article v-for="leader in leaders" :key="leader.role" class="leader-card">
+              <span>{{ leader.role }}</span>
+              <h2>{{ leader.name }}</h2>
+              <p>{{ leader.batch }}</p>
+              <a v-if="leader.email" :href="`mailto:${leader.email}`">{{ leader.email }}</a>
+              <a v-if="leader.phone" :href="`tel:+91${leader.phone}`">{{ leader.phone }}</a>
+            </article>
+          </div>
+
+          <h2 class="subhead">Executive committee</h2>
+          <div class="committee-grid">
+            <article v-for="member in executive.executiveCommittee" :key="member.name">
+              <h3>{{ member.name }}</h3>
+              <span>{{ member.batch }}</span>
+              <a v-if="member.email" :href="`mailto:${member.email}`">{{ member.email }}</a>
+              <a v-if="member.phone" :href="`tel:+91${member.phone}`">{{ member.phone }}</a>
+            </article>
+          </div>
+
+          <h2 class="subhead">Working committee</h2>
+          <div class="committee-grid">
+            <article v-for="member in executive.workingCommittee" :key="member.name">
+              <h3>{{ member.name }}</h3>
+              <span>{{ member.batch }}</span>
+              <a v-if="member.email" :href="`mailto:${member.email}`">{{ member.email }}</a>
+              <a v-if="member.phone" :href="`tel:+91${member.phone}`">{{ member.phone }}</a>
+            </article>
+          </div>
+        </section>
       </template>
 
       <template v-else-if="page === 'community'">
@@ -200,7 +233,14 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 </template>
 
 <style scoped>
+.page-hero.leadership-hero { padding-block: clamp(32px, 5vw, 64px); }
+.page-hero.leadership-hero h1 {
+  margin-top: 0;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+}
 .leader-card, .committee-grid article { min-width: 0; overflow-wrap: anywhere; }
+.leader-card a { display: block; }
 @media (min-width: 1200px) {
   .leadership-section .leader-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

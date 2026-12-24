@@ -41,7 +41,8 @@
     {
       "name": "Er. R. N. Gulati",
       "batch": "70-M",
-      "email": "ravindernathgulati@yahoo.co.in"
+      "phone": "9811133204",
+      "email": "ravinder.nath.gulati@gmail.com"
     },
     {
       "name": "Er. A. K. Jain",
@@ -91,11 +92,13 @@
     {
       "name": "Er. Ravi Shankar",
       "batch": "2016-CS",
+      "phone": "9535841497",
       "email": "ravishankarkumar01@gmail.com"
     },
     {
       "name": "Er. Akshay Mittal",
       "batch": "2019-IT",
+      "phone": "7895333901",
       "email": "akshaymittal@mnnit.ac.in"
     }
   ]
