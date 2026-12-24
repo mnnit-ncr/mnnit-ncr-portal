@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { publicAlumniRecord } from '../public-alumni'
 
 export default {
   paths() {
@@ -14,7 +15,7 @@ export default {
         return {
           params: { 
             year, 
-            alumni: jsonData // Pass the data here!
+            alumni: jsonData.map(publicAlumniRecord)
           }
         }
       })

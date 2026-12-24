@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { publicAlumniRecord } from '../public-alumni'
 
 export default {
   load() {
@@ -17,7 +18,7 @@ export default {
         fs.readFileSync(path.join(dataDir, file), 'utf-8')
       )
 
-      alumni.push(...jsonData)
+      alumni.push(...jsonData.map(publicAlumniRecord))
 
     }
 
