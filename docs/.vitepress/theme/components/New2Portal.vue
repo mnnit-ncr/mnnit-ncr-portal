@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import events from '../../../data/past-events.json'
 import { data as upcomingEvents } from '../../../upcoming-events/index.data'
 import executive from '../../../data/executive-body.json'
+import { alumniSortName } from '../../../alumni/public-alumni'
 import UpcomingEventCard from './UpcomingEventCard.vue'
 
 type Alumnus = {
@@ -24,6 +25,12 @@ const props = withDefaults(defineProps<{ page?: string; alumni?: Alumnus[] }>(),
 const query = ref('')
 const batch = ref('')
 const branch = ref('')
+const sortOptions = [
+  { value: 'membership', label: 'Membership wise' },
+  { value: 'batch', label: 'Batch wise' },
+  { value: 'name', label: 'Name wise' }
+] as const
+const sortBy = ref<(typeof sortOptions)[number]['value']>('membership')
 
 const batches = computed(() => [...new Set(props.alumni.map((person) => person.batch_year).filter(Boolean))]
   .sort((a, b) => Number(b) - Number(a)))
@@ -37,6 +44,21 @@ const filteredAlumni = computed(() => {
       && (!branch.value || person.branch === branch.value)
   })
 })
+
+const sortNumber = (value?: number) => value || Number.MAX_SAFE_INTEGER
+const sortedAlumni = computed(() => [...filteredAlumni.value].sort((a, b) => {
+  const membershipOrder = sortNumber(a.lm_number) - sortNumber(b.lm_number)
+  const batchOrder = sortNumber(a.batch_year) - sortNumber(b.batch_year)
+
+  switch (sortBy.value) {
+    case 'batch':
+      return batchOrder || a.name.localeCompare(b.name) || membershipOrder
+    case 'name':
+      return alumniSortName(a).localeCompare(alumniSortName(b)) || batchOrder || membershipOrder
+    default:
+      return membershipOrder || batchOrder || a.name.localeCompare(b.name)
+  }
+}))
 
 const leaders = [
   { role: 'Patron', ...executive.leadership.patron },
@@ -149,9 +171,18 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
             <select v-model="batch" aria-label="Filter by batch"><option value="">All batches</option><option v-for="year in batches" :key="year" :value="String(year)">{{ year }}</option></select>
             <select v-model="branch" aria-label="Filter by branch"><option value="">All branches</option><option v-for="item in branches" :key="item" :value="item">{{ item }}</option></select>
           </div>
+          <div class="directory-sort" role="group" aria-label="Sort alumni">
+            <button
+              v-for="option in sortOptions"
+              :key="option.value"
+              type="button"
+              :aria-pressed="sortBy === option.value"
+              @click="sortBy = option.value"
+            >{{ option.label }}</button>
+          </div>
           <div class="result-count"><strong>{{ filteredAlumni.length }}</strong> alumni found</div>
           <div class="people-grid">
-            <article v-for="person in filteredAlumni" :key="person.id" class="person-card">
+            <article v-for="person in sortedAlumni" :key="person.id" class="person-card">
               <div class="person-initial">{{ person.name.charAt(0) }}</div>
               <div class="person-copy"><span>LM {{ person.lm_number || '—' }} · {{ person.batch_year }}</span><h3>{{ fullName(person) }}</h3><p>{{ person.branch || 'MNNIT alumnus' }}</p><small v-if="person.current?.role">{{ person.current.role }}<template v-if="person.current.company"> · {{ person.current.company }}</template></small></div>
               <a v-if="primaryEmail(person)" :href="`mailto:${primaryEmail(person)}`" aria-label="Send email">✉</a>
@@ -233,6 +264,28 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 </template>
 
 <style scoped>
+.directory-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.directory-sort button {
+  padding: 7px 13px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  color: var(--teal);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.directory-sort button:hover { background: #e8f2f1; }
+.directory-sort button[aria-pressed="true"] { color: #fff; background: var(--teal); }
+.directory-sort button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
 .page-hero.leadership-hero { padding-block: clamp(32px, 5vw, 64px); }
 .page-hero.leadership-hero h1 {
   margin-top: 0;
