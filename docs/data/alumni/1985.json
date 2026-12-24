@@ -2,8 +2,9 @@
   {
     "id": 518,
     "lm_number": 518,
-    "prefix": "Col.",
+    "prefix": "Late Col.",
     "name": "Love Sharma",
+    "hideContact": true,
     "batch_year": 1985,
     "branch": "Civil Engineering",
     "current": {
