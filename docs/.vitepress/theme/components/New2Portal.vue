@@ -180,7 +180,10 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
       </template>
 
       <template v-else-if="page === 'executive'">
-        <section class="page-hero"><span class="eyebrow">Stewards of the chapter</span><h1>Leadership grounded in service.</h1><p>Alumni volunteering their time to keep the Delhi NCR community connected.</p></section>
+        <section class="page-hero leadership-hero">
+          <h1>Executive Body</h1>
+          <p>Meet the volunteers who serve the MNNIT Alumni Association’s Delhi NCR chapter.</p>
+        </section>
         <section class="leadership-section">
           <div class="leader-grid">
             <article v-for="leader in leaders" :key="leader.role" class="leader-card">
@@ -230,6 +233,12 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 </template>
 
 <style scoped>
+.page-hero.leadership-hero { padding-block: clamp(32px, 5vw, 64px); }
+.page-hero.leadership-hero h1 {
+  margin-top: 0;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+}
 .leader-card, .committee-grid article { min-width: 0; overflow-wrap: anywhere; }
 .leader-card a { display: block; }
 @media (min-width: 1200px) {
