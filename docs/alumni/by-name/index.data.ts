@@ -1,11 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { isDeceased, publicAlumniRecord } from '../public-alumni'
-
-function sortName(member: { prefix?: string; name: string }) {
-  // Keep memorial listings together under L in the name directory.
-  return isDeceased(member) ? `${member.prefix?.trim()} ${member.name}` : member.name
-}
+import { alumniSortName, publicAlumniRecord } from '../public-alumni'
 
 export default {
   load() {
@@ -29,7 +24,7 @@ export default {
 
     return alumni.sort((a, b) => {
 
-      const nameCompare = sortName(a).localeCompare(sortName(b))
+      const nameCompare = alumniSortName(a).localeCompare(alumniSortName(b))
       if (nameCompare !== 0) return nameCompare
 
       if (a.batch_year !== b.batch_year)

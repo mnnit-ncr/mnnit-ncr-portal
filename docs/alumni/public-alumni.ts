@@ -13,6 +13,11 @@ export function isDeceased(member: Pick<AlumniRecord, 'prefix'>) {
   return /^late\b/i.test(member.prefix?.trim() ?? '')
 }
 
+export function alumniSortName(member: Pick<AlumniRecord, 'prefix' | 'name'>) {
+  // Keep memorial listings together under L in the name directory.
+  return isDeceased(member) ? `${member.prefix?.trim()} ${member.name}` : member.name
+}
+
 export function publicAlumniRecord(member: AlumniRecord) {
   if (!member.hideContact && !isDeceased(member)) return member
 
