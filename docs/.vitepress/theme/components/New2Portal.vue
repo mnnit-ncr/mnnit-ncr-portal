@@ -275,4 +275,29 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 .n2-footer{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:30px;padding:42px clamp(24px,5vw,80px);color:#fff;background:#071a2d}.n2-footer p{color:#93a5ad;font-size:13px}.n2-footer>div:last-child{display:flex;gap:20px;font-size:12px;color:#f2c963}
 @media(max-width:1000px){.n2-header{grid-template-columns:1fr auto}.n2-header nav{grid-column:1/-1;order:3;justify-content:flex-start;overflow-x:auto}.n2-hero{grid-template-columns:1fr;padding-top:60px}.hero-collage{min-height:430px}.people-grid,.event-gallery{grid-template-columns:repeat(2,1fr)}.leader-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.compare-link{display:none}.n2-header{gap:10px;padding:10px 16px}.n2-header nav{flex-wrap:wrap;gap:6px 18px;overflow:visible}.n2-header nav a{padding:5px 0}.n2-hero{min-height:auto;padding:55px 20px 70px}.hero-copy h1{font-size:48px}.hero-collage{min-height:330px}.n2-stats{grid-template-columns:repeat(2,1fr);padding:0}.n2-stats div:nth-child(2){border-right:0}.value-grid,.memory-grid,.people-grid,.event-gallery,.leader-grid,.committee-grid,.community-layout,.story-section{grid-template-columns:1fr}.row-heading{align-items:flex-start;flex-direction:column;gap:18px}.directory-controls{grid-template-columns:1fr}.event-gallery{padding-left:18px;padding-right:18px}.n2-footer{grid-template-columns:1fr}.n2-footer>div:last-child{flex-direction:column}.person-card{grid-template-columns:42px 1fr auto}.person-initial{width:42px;height:42px}.photo-note{left:0}.page-hero{padding:65px 22px}.directory-section,.leadership-section,.story-section,.community-layout{padding-left:18px;padding-right:18px}}
+.community-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+
+.membership-card {
+  padding: clamp(24px, 4vw, 45px);
+}
+
+.membership-card h2 {
+  font-size: clamp(28px, 3.3vw, 40px);
+  line-height: 1.2;
+}
+
+.membership-card p {
+  margin-bottom: 16px;
+}
+
+.channel-list h2 {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .community-layout { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
