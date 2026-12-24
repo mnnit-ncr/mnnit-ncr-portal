@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import events from '../../../data/past-events.json'
-import upcomingEvents from '../../../data/upcoming-events.json'
+import { data as upcomingEvents } from '../../../upcoming-events/index.data'
 import executive from '../../../data/executive-body.json'
+import UpcomingEventCard from './UpcomingEventCard.vue'
 
 type Alumnus = {
   id: string | number
@@ -40,6 +41,7 @@ const filteredAlumni = computed(() => {
 const leaders = [
   { role: 'Patron', ...executive.leadership.patron },
   { role: 'President', ...executive.leadership.president },
+  { role: 'Vice President', ...executive.leadership.vicePresident },
   { role: 'General Secretary', ...executive.leadership.generalSecretary },
   { role: 'Treasurer', ...executive.leadership.treasurer }
 ]
@@ -48,6 +50,7 @@ const nav = [
   { key: 'home', label: 'Home', href: '/new2/' },
   { key: 'alumni', label: 'Directory', href: '/new2/alumni/' },
   { key: 'events', label: 'Memories', href: '/new2/past-events/' },
+  { key: 'upcoming', label: 'Upcoming Events', href: '/new2/upcoming-events/' },
   { key: 'executive', label: 'Leadership', href: '/new2/executive-body' },
   { key: 'community', label: 'Community', href: '/new2/community' },
   { key: 'about', label: 'Our Story', href: '/new2/about' }
@@ -92,6 +95,13 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
             <img class="photo-small two" src="/family-csoi-25-feb-24.jpg" alt="MNNIT alumni family gathering">
             <span class="photo-note">600+<small>life members</small></span>
           </div>
+        </section>
+
+        <section v-if="upcomingEvents.length" class="n2-section upcoming-section">
+          <div class="section-heading"><h2>Upcoming gatherings</h2></div>
+          <article v-for="event in upcomingEvents" :key="event.id" class="upcoming-card">
+            <UpcomingEventCard :event="event" />
+          </article>
         </section>
 
         <section class="n2-stats" aria-label="Association facts">
@@ -162,6 +172,11 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
       <template v-else-if="page === 'upcoming'">
         <section class="page-hero"><span class="eyebrow">Save the date</span><h1>Come meet the family.</h1><p>Upcoming Delhi NCR chapter gatherings and registration details.</p></section>
         <section class="empty-state" v-if="!upcomingEvents.length"><span>✦</span><h2>The next gathering is being planned.</h2><p>Important announcements are shared in the alumni WhatsApp groups.</p><a class="button primary" href="/new2/community">Stay connected</a></section>
+        <section v-else class="n2-section upcoming-section" aria-label="Upcoming events">
+          <article v-for="event in upcomingEvents" :key="event.id" class="upcoming-card">
+            <UpcomingEventCard :event="event" />
+          </article>
+        </section>
       </template>
 
       <template v-else-if="page === 'executive'">
@@ -185,6 +200,21 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 </template>
 
 <style scoped>
+.leader-card, .committee-grid article { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 1200px) {
+  .leadership-section .leader-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.upcoming-section { padding-block: clamp(28px, 5vw, 64px); }
+.upcoming-card {
+  --vp-c-brand-1: var(--teal);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink);
+  margin-top: 16px;
+  max-width: 720px;
+  border: 1px solid #e4ded2;
+  border-radius: 6px;
+  background: #fff;
+}
 :global(.new2-route .VPContent) { padding: 0 !important; }
 :global(.new2-route .VPContent > .container), :global(.new2-route .VPContent .content), :global(.new2-route .vp-doc) { max-width: none !important; margin: 0 !important; padding: 0 !important; }
 .n2-site { --navy:#0b233f; --gold:#d69c2f; --cream:#f8f5ee; --teal:#0e6c70; --ink:#17202a; min-height:100vh; color:var(--ink); background:var(--cream); font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif; }

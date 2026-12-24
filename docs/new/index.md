@@ -16,6 +16,9 @@ hero:
       text: Become a Member
       link: /new/community
     - theme: alt
+      text: Upcoming Events
+      link: /new/upcoming-events/
+    - theme: alt
       text: View Past Memories
       link: /new/past-events
 

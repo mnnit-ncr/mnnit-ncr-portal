@@ -14,11 +14,11 @@ import UpcomingEventCard from '../.vitepress/theme/components/UpcomingEventCard.
 
 # Upcoming Events
 
-Join us at our next gathering! Mark your calendars and register below.
+Find the date, time, and venue for our next gathering.
 
 <div class="events-list">
-  <div v-for="event in events" :key="event.id" class="event-card upcoming">
-    <img :src="event.image" :alt="event.title" class="event-img" />
+  <div v-for="event in events" :key="event.id" class="event-card" :class="{ 'has-image': event.image }">
+    <img v-if="event.image" :src="event.image" :alt="event.title" class="event-img" />
     <UpcomingEventCard :event="event" />
   </div>
 </div>
@@ -64,7 +64,7 @@ Join us at our next gathering! Mark your calendars and register below.
 }
 
 @media (min-width: 768px) {
-  .event-card { grid-template-columns: 300px 1fr; }
+  .event-card.has-image { grid-template-columns: 300px 1fr; }
 }
 
 .event-img { width: 100%; height: 100%; object-fit: cover; }

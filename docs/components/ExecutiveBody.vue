@@ -23,6 +23,13 @@ import data from '../data/executive-body.json'
       </div>
 
       <div class="card">
+        <h3>Vice President</h3>
+        <p><strong>{{ data.leadership.vicePresident.name }}&nbsp;({{ data.leadership.vicePresident.batch }})</strong></p>
+        <p>{{ data.leadership.vicePresident.phone }}</p>
+        <p>{{ data.leadership.vicePresident.email }}</p>
+      </div>
+
+      <div class="card">
         <h3>General Secretary</h3>
         <p><strong>{{ data.leadership.generalSecretary.name }}&nbsp;({{ data.leadership.generalSecretary.batch }})</strong></p>
         <p>{{ data.leadership.generalSecretary.phone }}</p>
