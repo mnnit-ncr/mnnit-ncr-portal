@@ -68,6 +68,13 @@ const leaders = [
   { role: 'Treasurer', ...executive.leadership.treasurer }
 ]
 
+const chapterPresidents = [
+  { name: 'Er. Anil Uppal', batch: '74-M', term: 'Founder President · until September 2014' },
+  { name: 'Er. R. N. Gulati', batch: '70-M', term: 'Until November 2023' },
+  { name: 'Er. Ramesh Thakur', batch: '75-M', term: 'Until January 2026' },
+  { name: 'Er. M. P. Arya', batch: '75-M', term: 'Current President' }
+]
+
 const nav = [
   { key: 'home', label: 'Home', href: '/new2/' },
   { key: 'alumni', label: 'Directory', href: '/new2/alumni/' },
@@ -259,7 +266,18 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
           <div class="story-copy">
             <h2>From a small gathering in Faridabad to a 600+ member family.</h2>
             <p>Founded by fellow Monerecons and executive committee members, the Association became a trusted bridge for MNNIT alumni living and working across the National Capital Region.</p>
-            <p>Er. Anil Uppal (74-M) served as its founder President till Sep'14, followed by Er. R. N. Gulati (70-M) till Nov'23, Er. Ramesh Thakur (75-M) till Jan'26, and is currently presided over by Er. M. P. Arya (75-M). Today it is a strong family of 600+ life members.</p>
+            <section class="story-presidents" aria-labelledby="story-presidents-heading">
+              <h3 id="story-presidents-heading">Chapter presidents</h3>
+              <ol>
+                <li v-for="president in chapterPresidents" :key="president.name">
+                  <div>
+                    <strong>{{ president.name }}</strong>
+                    <span class="president-batch">{{ president.batch }}</span>
+                  </div>
+                  <span class="president-term">{{ president.term }}</span>
+                </li>
+              </ol>
+            </section>
             <p>We gather two or three times each year for alumni meets and once for a gala family get-together—with games, cultural events and the unmistakable warmth of old friendships.</p>
           </div>
           <div class="timeline">
@@ -288,7 +306,36 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 </template>
 
 <style scoped>
-.story-copy p + p { margin-top: 16px; }
+.story-presidents {
+  margin: 24px 0;
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid #ded8cc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.story-presidents h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.story-presidents ol { margin: 0; padding: 0; list-style: none; }
+.story-presidents li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding: 10px 0;
+  border-top: 1px solid #e8e3d9;
+  color: var(--navy);
+}
+
+.president-batch { margin-inline-start: 8px; }
+.president-batch, .president-term { color: #606866; font-size: 14px; }
 .directory-sort {
   display: flex;
   flex-wrap: wrap;
