@@ -255,7 +255,31 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 
       <template v-else-if="page === 'about'">
         <section class="page-hero"><span class="eyebrow">Our story</span><h1>Built by friendship. Sustained by belonging.</h1><p>The Delhi NCR chapter has connected Monerecons across generations since 1988–89.</p></section>
-        <section class="story-section"><div class="story-copy"><h2>From a small gathering in Faridabad to a 600+ member family.</h2><p>Founded by fellow Monerecons and executive committee members, the Association became a trusted bridge for MNNIT alumni living and working across the National Capital Region.</p><p>We gather two or three times each year for alumni meets and once for a gala family get-together—with games, cultural events and the unmistakable warmth of old friendships.</p></div><div class="timeline"><article><span>1988–89</span><h3>Chapter formed</h3><p>The Delhi NCR alumni association begins in Faridabad.</p></article><article><span>2014</span><h3>A new generation of leadership</h3><p>Founder President Er. Anil Uppal is honoured as lifetime Patron.</p></article><article><span>Today</span><h3>600+ life members</h3><p>A thriving family across Delhi, Noida, Gurugram and Faridabad.</p></article></div></section>
+        <section class="story-section">
+          <div class="story-copy">
+            <h2>From a small gathering in Faridabad to a 600+ member family.</h2>
+            <p>Founded by fellow Monerecons and executive committee members, the Association became a trusted bridge for MNNIT alumni living and working across the National Capital Region.</p>
+            <p>Er. Anil Uppal (74-M) served as its founder President till Sep'14, followed by Er. R. N. Gulati (70-M) till Nov'23, Er. Ramesh Thakur (75-M) till Jan'26, and is currently presided over by Er. M. P. Arya (75-M). Today it is a strong family of 600+ life members.</p>
+            <p>We gather two or three times each year for alumni meets and once for a gala family get-together—with games, cultural events and the unmistakable warmth of old friendships.</p>
+          </div>
+          <div class="timeline">
+            <article>
+              <span>1988–89</span>
+              <h3>Chapter formed</h3>
+              <p>The Delhi NCR alumni association begins in Faridabad.</p>
+            </article>
+            <article>
+              <span>2014</span>
+              <h3>A new generation of leadership</h3>
+              <p>Founder President Er. Anil Uppal is honoured as lifetime Patron.</p>
+            </article>
+            <article>
+              <span>Today</span>
+              <h3>600+ life members</h3>
+              <p>A thriving family across Delhi, Noida, Gurugram and Faridabad.</p>
+            </article>
+          </div>
+        </section>
       </template>
     </main>
 
@@ -264,6 +288,7 @@ const fullName = (person: Alumnus) => [person.prefix, person.name].filter(Boolea
 </template>
 
 <style scoped>
+.story-copy p + p { margin-top: 16px; }
 .directory-sort {
   display: flex;
   flex-wrap: wrap;
